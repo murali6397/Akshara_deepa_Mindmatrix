@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.aksharadeep.tutor.ui.auth.LoginFragment"
+        android:label="Login">
+        <action
+            android:id="@+id/action_login_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.aksharadeep.tutor.ui.onboarding.OnboardingFragment"
+        android:label="Onboarding">
+        <action
+            android:id="@+id/action_onboarding_to_dashboard"
+            app:destination="@id/dashboardFragment"
+            app:popUpTo="@id/onboardingFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.aksharadeep.tutor.ui.dashboard.DashboardFragment"
+        android:label="Dashboard">
+        <action
+            android:id="@+id/action_dashboard_to_quiz"
+            app:destination="@id/quizFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_profile"
+            app:destination="@id/profileFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.aksharadeep.tutor.ui.auth.ProfileFragment"
+        android:label="Profile" />
+
+    <fragment
+        android:id="@+id/subjectListFragment"
+        android:name="com.aksharadeep.tutor.ui.subject.SubjectListFragment"
+        android:label="Subjects">
+        <action
+            android:id="@+id/action_subjectList_to_chapterList"
+            app:destination="@id/chapterListFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/chapterListFragment"
+        android:name="com.aksharadeep.tutor.ui.chapter.ChapterListFragment"
+        android:label="Chapters">
+        <argument android:name="subjectId" app:argType="string" />
+        <argument android:name="subjectName" app:argType="string" />
+        <action
+            android:id="@+id/action_chapterList_to_quiz"
+            app:destination="@id/quizFragment" />
+        <action
+            android:id="@+id/action_chapterList_to_summary"
+            app:destination="@id/summaryFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.aksharadeep.tutor.ui.quiz.QuizFragment"
+        android:label="Quiz">
+        <argument android:name="chapterId" app:argType="string" />
+        <argument android:name="chapterName" app:argType="string" />
+        <action
+            android:id="@+id/action_quiz_to_result"
+            app:destination="@id/quizResultFragment"
+            app:popUpTo="@id/quizFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizResultFragment"
+        android:name="com.aksharadeep.tutor.ui.result.QuizResultFragment"
+        android:label="Result">
+        <argument android:name="score"      app:argType="integer" />
+        <argument android:name="total"      app:argType="integer" />
+        <argument android:name="chapterId"  app:argType="string" />
+        <argument android:name="chapterName" app:argType="string" />
+        <argument android:name="timeTaken"  app:argType="integer" android:defaultValue="0" />
+        <argument android:name="reviewJson" app:argType="string"  android:defaultValue="" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/strengthMapFragment"
+        android:name="com.aksharadeep.tutor.ui.strengthmap.StrengthMapFragment"
+        android:label="Strength Map" />
+
+    <fragment
+        android:id="@+id/goalsFragment"
+        android:name="com.aksharadeep.tutor.ui.goals.GoalsFragment"
+        android:label="Goals" />
+
+    <fragment
+        android:id="@+id/summaryFragment"
+        android:name="com.aksharadeep.tutor.ui.chapter.SummaryFragment"
+        android:label="Summary">
+        <argument android:name="chapterId"  app:argType="string" />
+        <argument android:name="chapterName" app:argType="string" />
+    </fragment>
+
+</navigation>

@@ -1,0 +1,59 @@
+<mxfile><diagram name="Data Flow">
+<mxGraphModel><root>
+<mxCell id="0"/><mxCell id="1" parent="0"/>
+
+<!-- Column Headers -->
+<mxCell id="h1" value="DATA SOURCES" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="20" y="20" width="170" height="40" as="geometry"/></mxCell>
+<mxCell id="h2" value="REPOSITORIES" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="230" y="20" width="170" height="40" as="geometry"/></mxCell>
+<mxCell id="h3" value="VIEWMODELS" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="440" y="20" width="170" height="40" as="geometry"/></mxCell>
+<mxCell id="h4" value="UI FRAGMENTS" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=12;" vertex="1" parent="1"><mxGeometry x="650" y="20" width="170" height="40" as="geometry"/></mxCell>
+
+<!-- ROW 1: Auth Flow -->
+<mxCell id="s1" value="Firebase Auth&#xa;userId, email, photo" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="100" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="r1" value="AuthRepository&#xa;signInWithGoogle()&#xa;signInAnonymously()" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="230" y="100" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="v1" value="LoginViewModel&#xa;loading: StateFlow" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="440" y="100" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="u1" value="LoginFragment&#xa;Google + Guest buttons" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1"><mxGeometry x="650" y="100" width="170" height="60" as="geometry"/></mxCell>
+
+<!-- ROW 2: Quiz Flow -->
+<mxCell id="s2" value="Built-in 150+ Questions&#xa;Firebase Firestore" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="210" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="r2" value="QuestionRepository&#xa;getQuestions()&#xa;shuffled · take(5)" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="230" y="210" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="v2" value="QuizViewModel&#xa;score · timer&#xa;reviewItems" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="440" y="210" width="170" height="60" as="geometry"/></mxCell>
+<mxCell id="u2" value="QuizFragment&#xa;MCQ + Timer + Feedback" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1"><mxGeometry x="650" y="210" width="170" height="60" as="geometry"/></mxCell>
+
+<!-- ROW 3: Result Save -->
+<mxCell id="s3" value="Room: quiz_results&#xa;Room: chapters&#xa;DataStore: streak" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="320" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="r3" value="QuizResultRepository&#xa;ChapterRepository&#xa;PreferencesRepository" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="230" y="320" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="v3" value="QuizResultViewModel&#xa;saveResult()&#xa;70% threshold check" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="440" y="320" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="u3" value="QuizResultFragment&#xa;Score · Review list&#xa;Try Again / Go Home" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1"><mxGeometry x="650" y="320" width="170" height="70" as="geometry"/></mxCell>
+
+<!-- ROW 4: Dashboard -->
+<mxCell id="s4" value="Room: chapters&#xa;Room: quiz_results&#xa;Room: daily_goals&#xa;DataStore: streak" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="440" width="170" height="80" as="geometry"/></mxCell>
+<mxCell id="r4" value="ChapterRepository&#xa;QuizResultRepository&#xa;DailyGoalRepository&#xa;PreferencesRepository" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="230" y="440" width="170" height="80" as="geometry"/></mxCell>
+<mxCell id="v4" value="DashboardViewModel&#xa;readiness = prog×0.4&#xa;           + avg×0.6&#xa;smart suggestion" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="440" y="440" width="170" height="80" as="geometry"/></mxCell>
+<mxCell id="u4" value="DashboardFragment&#xa;Readiness · Progress&#xa;Daily Goal · Streak&#xa;Chart · Suggestion" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1"><mxGeometry x="650" y="440" width="170" height="80" as="geometry"/></mxCell>
+
+<!-- ROW 5: Strength Map -->
+<mxCell id="s5" value="Room: subjects&#xa;Room: chapters&#xa;Room: quiz_results" style="rounded=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="1"><mxGeometry x="20" y="570" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="r5" value="SubjectRepository&#xa;ChapterRepository&#xa;QuizResultRepository" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1"><mxGeometry x="230" y="570" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="v5" value="StrengthMapViewModel&#xa;per-subject avg score&#xa;strong / weak areas" style="rounded=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="1"><mxGeometry x="440" y="570" width="170" height="70" as="geometry"/></mxCell>
+<mxCell id="u5" value="StrengthMapFragment&#xa;RadarChartView&#xa;Strong / Weak lists" style="rounded=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="1"><mxGeometry x="650" y="570" width="170" height="70" as="geometry"/></mxCell>
+
+<!-- Row arrows -->
+<mxCell id="a11" edge="1" source="s1" target="r1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a12" edge="1" source="r1" target="v1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a13" edge="1" source="v1" target="u1" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a21" edge="1" source="s2" target="r2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a22" edge="1" source="r2" target="v2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a23" edge="1" source="v2" target="u2" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a31" edge="1" source="s3" target="r3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a32" edge="1" source="r3" target="v3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a33" edge="1" source="v3" target="u3" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a41" edge="1" source="s4" target="r4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a42" edge="1" source="r4" target="v4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a43" edge="1" source="v4" target="u4" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a51" edge="1" source="s5" target="r5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a52" edge="1" source="r5" target="v5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+<mxCell id="a53" edge="1" source="v5" target="u5" parent="1"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+</root></mxGraphModel>
+</diagram></mxfile>
